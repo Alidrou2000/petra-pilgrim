@@ -152,3 +152,27 @@
     color: var(--color-foreground);
   }
 }
+
+@theme inline {
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --color-sand-gradient: var(--gradient-sand);
+}
+
+@layer base {
+  body {
+    font-family: var(--font-body);
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+}
+
+@utility bg-sand {
+  background-image: var(--gradient-sand);
+}
+
+@utility shadow-sand {
+  box-shadow: var(--shadow-sand);
+}
