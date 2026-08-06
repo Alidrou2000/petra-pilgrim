@@ -151,7 +151,10 @@ function Index() {
           </div>
         </section>
 
+        <TripPlannerChat />
+
         <section className="border-y border-border bg-card">
+
           <div className="mx-auto max-w-5xl px-6 py-20">
             <h2 className="text-4xl text-foreground">Know before you go</h2>
             <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
