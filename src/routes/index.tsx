@@ -164,9 +164,10 @@ function Index() {
               <article
                 key={p.name}
                 className={`grid items-center gap-8 md:grid-cols-2 ${
-                  i % 2 ? "md:[&>figure]:order-2" : ""
+                  i % 2 ? "md:[&>div:first-child]:order-2" : ""
                 }`}
               >
+
                 <Tilt3D className="h-full">
                   <figure className="overflow-hidden rounded-2xl shadow-sand">
                     <img
