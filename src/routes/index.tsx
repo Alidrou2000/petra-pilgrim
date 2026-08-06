@@ -202,16 +202,21 @@ function Index() {
             <h2 className="text-4xl text-foreground">Know before you go</h2>
             <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {tips.map((tip) => (
-                <div
-                  key={tip.t}
-                  className="rounded-xl border border-border bg-background p-6"
-                >
-                  <h3 className="text-xl text-foreground">{tip.t}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                    {tip.d}
-                  </p>
-                </div>
+                <Tilt3D key={tip.t} intensity={12} lift={14} className="h-full">
+                  <div className="h-full rounded-xl border border-border bg-background p-6 shadow-sand">
+                    <h3 className="text-xl text-foreground" style={{ transform: "translateZ(30px)" }}>
+                      {tip.t}
+                    </h3>
+                    <p
+                      className="mt-2 text-sm leading-relaxed text-muted-foreground"
+                      style={{ transform: "translateZ(16px)" }}
+                    >
+                      {tip.d}
+                    </p>
+                  </div>
+                </Tilt3D>
               ))}
+
             </div>
           </div>
         </section>
