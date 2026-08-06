@@ -4,6 +4,8 @@ import siqImg from "@/assets/petra-siq.jpg";
 import monasteryImg from "@/assets/petra-monastery.jpg";
 import nightImg from "@/assets/petra-night.jpg";
 import tombsImg from "@/assets/petra-tombs.jpg";
+import { TripPlannerChat } from "@/components/TripPlannerChat";
+
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -149,7 +151,10 @@ function Index() {
           </div>
         </section>
 
+        <TripPlannerChat />
+
         <section className="border-y border-border bg-card">
+
           <div className="mx-auto max-w-5xl px-6 py-20">
             <h2 className="text-4xl text-foreground">Know before you go</h2>
             <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
