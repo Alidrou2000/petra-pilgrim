@@ -4,6 +4,8 @@ import siqImg from "@/assets/petra-siq.jpg";
 import monasteryImg from "@/assets/petra-monastery.jpg";
 import nightImg from "@/assets/petra-night.jpg";
 import tombsImg from "@/assets/petra-tombs.jpg";
+import { TripPlannerChat } from "@/components/TripPlannerChat";
+
 
 export const Route = createFileRoute("/")({
   head: () => ({
