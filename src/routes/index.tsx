@@ -83,23 +83,56 @@ const tips = [
   { t: "Respect", d: "Support local Bedouin sellers, don't climb on carved facades, and agree prices before any donkey ride." },
 ];
 
+function useScrollY() {
+  const [y, setY] = useState(0);
+  useEffect(() => {
+    const onScroll = () => setY(window.scrollY);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+  return y;
+}
+
 function Index() {
+  const scrollY = useScrollY();
+
   return (
     <div className="min-h-screen bg-sand">
-      <header className="relative flex min-h-[88vh] items-end overflow-hidden">
+      <header
+        className="relative flex min-h-[88vh] items-end overflow-hidden"
+        style={{ perspective: "1000px", perspectiveOrigin: "50% 30%" }}
+      >
         <img
           src={heroImg}
           alt="The Treasury at Petra seen through the Siq canyon"
           width={1920}
           height={1088}
           className="absolute inset-0 h-full w-full object-cover"
+          style={{
+            transform: `translate3d(0, ${scrollY * 0.25}px, -220px) scale(1.32)`,
+            willChange: "transform",
+          }}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-foreground/85 via-foreground/35 to-transparent" />
-        <div className="relative mx-auto w-full max-w-5xl px-6 pb-16">
+        <div
+          className="absolute inset-0 bg-gradient-to-t from-foreground/85 via-foreground/35 to-transparent"
+          style={{ transform: `translate3d(0, ${scrollY * 0.1}px, -60px) scale(1.1)` }}
+        />
+        <div
+          className="relative mx-auto w-full max-w-5xl px-6 pb-16"
+          style={{
+            transform: `translate3d(0, ${scrollY * -0.06}px, 80px)`,
+            opacity: Math.max(0, 1 - scrollY / 620),
+            willChange: "transform, opacity",
+          }}
+        >
           <p className="text-sm uppercase tracking-[0.35em] text-background/80">
             Jordan · UNESCO World Heritage
           </p>
-          <h1 className="mt-4 font-display text-5xl leading-[1.05] text-background sm:text-7xl">
+          <h1
+            className="mt-4 font-display text-5xl leading-[1.05] text-background sm:text-7xl"
+            style={{ textShadow: "0 18px 40px rgba(0,0,0,0.45)" }}
+          >
             Petra, the rose-red city
             <br />
             half as old as time
@@ -110,12 +143,13 @@ function Index() {
           </p>
           <a
             href="#places"
-            className="mt-8 inline-flex rounded-full bg-accent px-7 py-3 font-medium text-accent-foreground transition-transform hover:-translate-y-0.5"
+            className="mt-8 inline-flex rounded-full bg-accent px-7 py-3 font-medium text-accent-foreground shadow-sand transition-transform hover:-translate-y-1 hover:scale-105"
           >
             See the best places
           </a>
         </div>
       </header>
+
 
       <main>
         <section id="places" className="mx-auto max-w-5xl px-6 py-20">
