@@ -1,10 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 import heroImg from "@/assets/petra-hero.jpg";
 import siqImg from "@/assets/petra-siq.jpg";
 import monasteryImg from "@/assets/petra-monastery.jpg";
 import nightImg from "@/assets/petra-night.jpg";
 import tombsImg from "@/assets/petra-tombs.jpg";
 import { TripPlannerChat } from "@/components/TripPlannerChat";
+import { Tilt3D } from "@/components/Tilt3D";
+
+
 
 
 export const Route = createFileRoute("/")({
