@@ -167,16 +167,20 @@ function Index() {
                   i % 2 ? "md:[&>figure]:order-2" : ""
                 }`}
               >
-                <figure className="overflow-hidden rounded-2xl shadow-sand">
-                  <img
-                    src={p.img}
-                    alt={p.name}
-                    loading="lazy"
-                    width={1024}
-                    height={768}
-                    className="h-72 w-full object-cover transition-transform duration-700 hover:scale-105"
-                  />
-                </figure>
+                <Tilt3D className="h-full">
+                  <figure className="overflow-hidden rounded-2xl shadow-sand">
+                    <img
+                      src={p.img}
+                      alt={p.name}
+                      loading="lazy"
+                      width={1024}
+                      height={768}
+                      className="h-72 w-full object-cover"
+                      style={{ transform: "translateZ(40px) scale(1.06)" }}
+                    />
+                  </figure>
+                </Tilt3D>
+
                 <div>
                   <span className="text-xs uppercase tracking-[0.2em] text-primary">
                     {p.time}
