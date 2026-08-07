@@ -23,7 +23,7 @@ export const Route = createFileRoute("/videos")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  component: VideosPage;
+  component: VideosPage,
 });
 
 type Prompt = {
