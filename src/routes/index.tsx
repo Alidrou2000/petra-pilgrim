@@ -141,12 +141,20 @@ function Index() {
             A traveller's guide to the places worth your time inside Jordan's
             greatest ancient site — and how to plan the walk.
           </p>
-          <a
-            href="#places"
-            className="mt-8 inline-flex rounded-full bg-accent px-7 py-3 font-medium text-accent-foreground shadow-sand transition-transform hover:-translate-y-1 hover:scale-105"
-          >
-            See the best places
-          </a>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a
+              href="#places"
+              className="inline-flex rounded-full bg-accent px-7 py-3 font-medium text-accent-foreground shadow-sand transition-transform hover:-translate-y-1 hover:scale-105"
+            >
+              See the best places
+            </a>
+            <Link
+              to="/videos"
+              className="inline-flex rounded-full border border-background/60 px-7 py-3 font-medium text-background transition-transform hover:-translate-y-1 hover:scale-105"
+            >
+              Petra Video Studio
+            </Link>
+          </div>
         </div>
       </header>
 
