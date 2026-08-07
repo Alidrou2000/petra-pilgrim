@@ -14,7 +14,74 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      generated_videos: {
+        Row: {
+          created_at: string
+          id: string
+          prompt: string
+          prompt_id: string | null
+          seconds: number
+          video_url: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          prompt: string
+          prompt_id?: string | null
+          seconds?: number
+          video_url: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          prompt?: string
+          prompt_id?: string | null
+          seconds?: number
+          video_url?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "generated_videos_prompt_id_fkey"
+            columns: ["prompt_id"]
+            isOneToOne: false
+            referencedRelation: "video_prompts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      video_prompts: {
+        Row: {
+          created_at: string
+          error: string | null
+          finished_at: string | null
+          id: string
+          job_id: string | null
+          prompt: string
+          started_at: string | null
+          status: string
+        }
+        Insert: {
+          created_at?: string
+          error?: string | null
+          finished_at?: string | null
+          id?: string
+          job_id?: string | null
+          prompt: string
+          started_at?: string | null
+          status?: string
+        }
+        Update: {
+          created_at?: string
+          error?: string | null
+          finished_at?: string | null
+          id?: string
+          job_id?: string | null
+          prompt?: string
+          started_at?: string | null
+          status?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
