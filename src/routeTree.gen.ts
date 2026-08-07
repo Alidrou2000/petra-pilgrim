@@ -10,12 +10,18 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as VideosRouteImport } from './routes/videos'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as ApiPublicHooksGenerateVideoRouteImport } from './routes/api/public/hooks/generate-video'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VideosRoute = VideosRouteImport.update({
+  id: '/videos',
+  path: '/videos',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiChatRoute = ApiChatRouteImport.update({
@@ -32,30 +38,39 @@ const ApiPublicHooksGenerateVideoRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/videos': typeof VideosRoute
   '/api/chat': typeof ApiChatRoute
   '/api/public/hooks/generate-video': typeof ApiPublicHooksGenerateVideoRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/videos': typeof VideosRoute
   '/api/chat': typeof ApiChatRoute
   '/api/public/hooks/generate-video': typeof ApiPublicHooksGenerateVideoRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/videos': typeof VideosRoute
   '/api/chat': typeof ApiChatRoute
   '/api/public/hooks/generate-video': typeof ApiPublicHooksGenerateVideoRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/api/chat' | '/api/public/hooks/generate-video'
+  fullPaths: '/' | '/videos' | '/api/chat' | '/api/public/hooks/generate-video'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/api/chat' | '/api/public/hooks/generate-video'
-  id: '__root__' | '/' | '/api/chat' | '/api/public/hooks/generate-video'
+  to: '/' | '/videos' | '/api/chat' | '/api/public/hooks/generate-video'
+  id:
+    | '__root__'
+    | '/'
+    | '/videos'
+    | '/api/chat'
+    | '/api/public/hooks/generate-video'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  VideosRoute: typeof VideosRoute
   ApiChatRoute: typeof ApiChatRoute
   ApiPublicHooksGenerateVideoRoute: typeof ApiPublicHooksGenerateVideoRoute
 }
@@ -67,6 +82,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/videos': {
+      id: '/videos'
+      path: '/videos'
+      fullPath: '/videos'
+      preLoaderRoute: typeof VideosRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/chat': {
@@ -88,6 +110,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  VideosRoute: VideosRoute,
   ApiChatRoute: ApiChatRoute,
   ApiPublicHooksGenerateVideoRoute: ApiPublicHooksGenerateVideoRoute,
 }
