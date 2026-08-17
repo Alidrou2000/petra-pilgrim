@@ -1,0 +1,27 @@
+{
+  "name": "mcp-notebooklm",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Unofficial MCP server bridging Claude to Google NotebookLM via browser automation",
+  "bin": {
+    "mcp-notebooklm": "dist/src/index.js"
+  },
+  "scripts": {
+    "build": "tsc -p .",
+    "start": "node dist/src/index.js",
+    "dev": "tsx src/index.ts",
+    "login": "tsx scripts/login.ts",
+    "playwright:install": "playwright install chromium"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.30.0",
+    "playwright": "^1.62.1",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.16.5",
+    "tsx": "^4.23.12",
+    "typescript": "^5.8.3"
+  }
+}
