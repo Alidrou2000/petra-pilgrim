@@ -1,0 +1,8 @@
+node_modules/
+dist/
+*.log
+
+# Google session cookies / storage state — never commit auth
+auth.json
+.notebooklm-mcp/
+debug/
